@@ -1,30 +1,27 @@
-import Link from "next/link"
-import { ArrowLeft } from "lucide-react"
-import { Button } from "@/components/ui/button"
+import type { Metadata } from "next"
+import { Navigation } from "@/components/navigation"
+import { Footer } from "@/components/footer"
+import { CookieSettingsButton } from "@/components/consent"
 
-export const metadata = {
-  title: "Privacy Policy - NexSports",
-  description: "Learn how NexSports protects and manages your personal information.",
+export const metadata: Metadata = {
+  title: "Privacy Policy",
+  description: "How NexSports collects, uses and protects your data, which cookies we use, and how to change your consent.",
+  alternates: { canonical: "/privacy" },
 }
 
 export default function PrivacyPage() {
   return (
-    <main className="min-h-screen bg-background">
-      <div className="container mx-auto px-4 py-12 max-w-3xl">
-        {/* Header */}
+    <>
+      <Navigation />
+      <main id="main" className="min-h-screen bg-background pt-16">
+      <div className="mx-auto max-w-3xl px-5 py-16">
         <div className="mb-12">
-          <Link href="/">
-            <Button variant="ghost" className="mb-6 hover:bg-transparent p-0 flex items-center gap-2 cursor-pointer">
-              <ArrowLeft size={18} />
-              <span>Back to Home</span>
-            </Button>
-          </Link>
-          <h1 className="text-3xl md:text-4xl font-bold text-foreground mb-4">Privacy Policy</h1>
-          <p className="text-muted-foreground">Last updated: December 25, 2025</p>
+          <h1 className="font-display text-5xl md:text-6xl mb-4">Privacy Policy</h1>
+          <p className="text-muted-foreground">Last updated: December 16, 2026</p>
         </div>
 
         {/* Content */}
-        <div className="prose prose-invert max-w-none space-y-8 bg-card/30 rounded-3xl p-8 md:p-12 border border-border/50">
+        <div className="space-y-8 rounded-xl border border-border bg-card p-6 md:p-12">
           <section>
             <h2 className="text-2xl font-semibold text-foreground mb-4">1. Introduction</h2>
             <p className="text-muted-foreground leading-relaxed">
@@ -87,6 +84,46 @@ export default function PrivacyPage() {
             </p>
           </section>
 
+          <section id="cookies" className="scroll-mt-24">
+            <h2 className="text-2xl font-semibold text-foreground mb-4">7. Cookies and Similar Technologies</h2>
+            <div className="text-muted-foreground leading-relaxed space-y-3">
+              <p>
+                When You first visit nexsports.in We ask which categories You allow. Nothing beyond the necessary
+                category runs until You choose. You can change or withdraw Your choice at any time using the{" "}
+                <strong>Cookie settings</strong> link in the footer of every page.
+              </p>
+              <ul className="list-disc pl-5 space-y-2">
+                <li>
+                  <strong className="text-foreground">Necessary (always on):</strong> Your browser&apos;s local storage
+                  keeps Your cookie choice (<code>nexsports-consent</code>) and Your light or dark theme preference
+                  (<code>theme</code>). These never leave Your device and are not used for tracking.
+                </li>
+                <li>
+                  <strong className="text-foreground">Analytics (only with consent):</strong> We use Vercel Web
+                  Analytics to count page views and see which pages are useful. It does not use cookies or build a
+                  profile of You across sites. It records the page visited, referring site, and approximate country,
+                  browser, operating system and device type, in aggregate.
+                </li>
+              </ul>
+              <p>
+                We do not use advertising or cross-site tracking cookies. The booking app at app.nexsports.in may use
+                its own necessary cookies to keep You signed in.
+              </p>
+              <p>
+                <CookieSettingsButton className="link-underline font-semibold" />
+              </p>
+            </div>
+          </section>
+
+          <section>
+            <h2 className="text-2xl font-semibold text-foreground mb-4">8. Contact Form Submissions</h2>
+            <p className="text-muted-foreground leading-relaxed">
+              When You send the free-trial or contact form, the name, email address, phone number and message You
+              enter are sent to Our server so We can reply. We use them only to respond to Your enquiry and set up
+              Your venue, and do not use them for unrelated marketing without Your consent.
+            </p>
+          </section>
+
           <div className="border-t border-border/50 pt-8 mt-12">
             <h2 className="text-xl font-semibold text-foreground mb-4">Contact Us</h2>
             <p className="text-muted-foreground mb-4">
@@ -95,7 +132,7 @@ export default function PrivacyPage() {
             <ul className="text-muted-foreground space-y-1">
               <li>
                 <strong className="text-foreground">Email:</strong>{" "}
-                <a href="mailto:support@nexpictora.com" className="text-primary hover:underline">
+                <a href="mailto:support@nexpictora.com" className="link-underline">
                   support@nexpictora.com
                 </a>
               </li>
@@ -107,5 +144,7 @@ export default function PrivacyPage() {
         </div>
       </div>
     </main>
+      <Footer />
+    </>
   )
 }

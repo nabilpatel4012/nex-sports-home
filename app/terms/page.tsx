@@ -1,30 +1,26 @@
-import Link from "next/link"
-import { ArrowLeft } from "lucide-react"
-import { Button } from "@/components/ui/button"
+import type { Metadata } from "next"
+import { Navigation } from "@/components/navigation"
+import { Footer } from "@/components/footer"
 
-export const metadata = {
-  title: "Terms of Service - NexSports",
-  description: "Terms and conditions for using the NexSports platform.",
+export const metadata: Metadata = {
+  title: "Terms of Service",
+  description: "The terms that apply when you book sports venues or list your venue on NexSports, operated by NexPictora.",
+  alternates: { canonical: "/terms" },
 }
 
 export default function TermsPage() {
   return (
-    <main className="min-h-screen bg-background">
-      <div className="container mx-auto px-4 py-12 max-w-3xl">
-        {/* Header */}
+    <>
+      <Navigation />
+      <main id="main" className="min-h-screen bg-background pt-16">
+      <div className="mx-auto max-w-3xl px-5 py-16">
         <div className="mb-12">
-          <Link href="/">
-            <Button variant="ghost" className="mb-6 hover:bg-transparent p-0 flex items-center gap-2 cursor-pointer">
-              <ArrowLeft size={18} />
-              <span>Back to Home</span>
-            </Button>
-          </Link>
-          <h1 className="text-3xl md:text-4xl font-bold text-foreground mb-4">Terms of Service</h1>
+          <h1 className="font-display text-5xl md:text-6xl mb-4">Terms of Service</h1>
           <p className="text-muted-foreground">Last updated: December 25, 2025</p>
         </div>
 
         {/* Content */}
-        <div className="prose prose-invert max-w-none space-y-8 bg-card/30 rounded-3xl p-8 md:p-12 border border-border/50">
+        <div className="space-y-8 rounded-xl border border-border bg-card p-6 md:p-12">
           <section>
             <h2 className="text-2xl font-semibold text-foreground mb-4">1. Introduction</h2>
             <p className="text-muted-foreground leading-relaxed">
@@ -102,7 +98,7 @@ export default function TermsPage() {
             <ul className="text-muted-foreground space-y-1">
               <li>
                 <strong className="text-foreground">Email:</strong>{" "}
-                <a href="mailto:support@nexpictora.com" className="text-primary hover:underline">
+                <a href="mailto:support@nexpictora.com" className="link-underline">
                   support@nexpictora.com
                 </a>
               </li>
@@ -114,5 +110,7 @@ export default function TermsPage() {
         </div>
       </div>
     </main>
+      <Footer />
+    </>
   )
 }

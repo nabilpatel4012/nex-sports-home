@@ -1,72 +1,63 @@
 import type React from "react"
-import type { Metadata } from "next"
-import { Geist, Geist_Mono } from "next/font/google"
-import { Analytics } from "@vercel/analytics/next"
+import type { Metadata, Viewport } from "next"
+import { Big_Shoulders, Geist } from "next/font/google"
+import { ThemeProvider } from "@/components/theme-provider"
+import { ConsentProvider } from "@/components/consent"
+import { site } from "@/lib/site"
 import "./globals.css"
 
-const _geist = Geist({ subsets: ["latin"] })
-const _geistMono = Geist_Mono({ subsets: ["latin"] })
+const display = Big_Shoulders({
+  subsets: ["latin"],
+  weight: ["700", "800"],
+  variable: "--font-display-face",
+  display: "swap",
+})
+const body = Geist({ subsets: ["latin"], variable: "--font-body", display: "swap" })
+
+export const viewport: Viewport = {
+  themeColor: [
+    { media: "(prefers-color-scheme: light)", color: "#f4f2ec" },
+    { media: "(prefers-color-scheme: dark)", color: "#0b110d" },
+  ],
+}
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://nexsports.in"),
+  metadataBase: new URL(site.url),
   title: {
-    default: "NexSports - Book Your Game, Anytime",
+    default: site.title,
     template: "%s | NexSports",
   },
-  description:
-    "The ultimate sports booking platform for turf, pickleball, and more. Reserve your favorite venues instantly. Built by Team NexPictora.",
+  description: site.description,
   keywords: [
-    "sports booking",
     "turf booking",
-    "sports venue booking",
     "book cricket turf",
     "box cricket booking",
-    "cricket ground booking",
     "football turf booking",
-    "football ground booking",
     "badminton court booking",
-    "badminton court near me",
-    "pickleball court",
-    "pickleball court near me",
+    "pickleball court booking",
     "tennis court booking",
-    "online sports booking",
-    "sports complex near me",
-    "play turf",
-    "turf cricket",
-    "corporate sports booking",
-    "weekend sports activity",
-    "sports arena booking",
-    "NexSports",
-    "play sports near me",
+    "sports venue booking",
     "book sports venue online",
+    "turf booking near me",
+    "venue booking software",
+    "turf management software",
   ],
-  authors: [{ name: "NexPictora", url: "https://nexpictora.com" }],
-  creator: "NexPictora",
-  publisher: "NexPictora",
+  authors: [{ name: site.publisher.name, url: site.publisher.url }],
+  creator: site.publisher.name,
+  publisher: site.publisher.name,
+  alternates: { canonical: "/" },
   openGraph: {
     type: "website",
-    locale: "en_US",
-    url: "https://nexsports.in",
-    title: "NexSports - Book Your Game, Anytime",
-    description:
-      "The ultimate sports booking platform for turf, pickleball, and more. Reserve your favorite venues instantly.",
-    siteName: "NexSports",
-    images: [
-      {
-        url: "/og.png",
-        width: 1200,
-        height: 630,
-        alt: "NexSports - Book Your Game, Anytime",
-      },
-    ],
+    locale: site.locale,
+    url: site.url,
+    title: site.title,
+    description: site.description,
+    siteName: site.name,
   },
   twitter: {
     card: "summary_large_image",
-    title: "NexSports - Book Your Game, Anytime",
-    description:
-      "The ultimate sports booking platform for turf, pickleball, and more. Reserve your favorite venues instantly.",
-    images: ["/og.png"],
-    creator: "@nexpictora", // Assuming handle
+    title: site.title,
+    description: site.description,
   },
   robots: {
     index: true,
@@ -87,10 +78,40 @@ export const metadata: Metadata = {
       { url: "/android-chrome-192x192.png", sizes: "192x192", type: "image/png" },
       { url: "/android-chrome-512x512.png", sizes: "512x512", type: "image/png" },
     ],
-    apple: [
-      { url: "/apple-touch-icon.png" },
-    ],
+    apple: [{ url: "/apple-touch-icon.png" }],
   },
+}
+
+const orgJsonLd = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": `${site.url}/#organization`,
+      name: site.name,
+      url: site.url,
+      logo: `${site.url}/android-chrome-512x512.png`,
+      email: site.email,
+      contactPoint: {
+        "@type": "ContactPoint",
+        contactType: "customer support",
+        email: site.email,
+        telephone: site.phone.replace(/\s/g, ""),
+        areaServed: "IN",
+        availableLanguage: ["en"],
+      },
+      parentOrganization: { "@type": "Organization", name: site.publisher.name, url: site.publisher.url },
+    },
+    {
+      "@type": "WebSite",
+      "@id": `${site.url}/#website`,
+      name: site.name,
+      url: site.url,
+      description: site.description,
+      inLanguage: "en-IN",
+      publisher: { "@id": `${site.url}/#organization` },
+    },
+  ],
 }
 
 export default function RootLayout({
@@ -99,27 +120,21 @@ export default function RootLayout({
   children: React.ReactNode
 }>) {
   return (
-    <html lang="en" className="dark">
-      <body className={`font-sans antialiased`}>
-        {children}
+    <html lang="en-IN" suppressHydrationWarning className={`${display.variable} ${body.variable}`}>
+      <body className="font-sans antialiased">
+        <a
+          href="#main"
+          className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[70] focus:rounded-md focus:bg-primary focus:px-4 focus:py-2 focus:text-primary-foreground"
+        >
+          Skip to content
+        </a>
+        <ThemeProvider attribute="class" defaultTheme="system" enableSystem disableTransitionOnChange>
+          <ConsentProvider>{children}</ConsentProvider>
+        </ThemeProvider>
         <script
           type="application/ld+json"
-          dangerouslySetInnerHTML={{
-            __html: JSON.stringify({
-              "@context": "https://schema.org",
-              "@type": "WebSite",
-              name: "NexSports",
-              url: "https://nexsports.in",
-              description: "The ultimate sports booking platform for turf, pickleball, and more.",
-              author: {
-                "@type": "Organization",
-                name: "NexPictora",
-                url: "https://nexpictora.com",
-              },
-            }),
-          }}
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(orgJsonLd) }}
         />
-        <Analytics />
       </body>
     </html>
   )

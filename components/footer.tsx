@@ -1,122 +1,59 @@
-import { Facebook, Twitter, Instagram, Linkedin } from "lucide-react"
 import Link from "next/link"
+import { CookieSettingsButton } from "@/components/consent"
+import { Logo } from "@/components/navigation"
+import { site } from "@/lib/site"
+
+const linkClass = "text-body-sm text-muted-foreground transition-colors hover:text-foreground"
 
 export function Footer() {
   const currentYear = new Date().getFullYear()
 
   return (
-    <footer className="bg-muted/50 border-t border-border">
-      <div className="container mx-auto px-4 py-12">
-        <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-8 mb-8">
-          {/* Brand */}
+    <footer className="border-t border-border bg-background">
+      <div className="mx-auto max-w-6xl px-5 py-14">
+        <div className="grid gap-10 md:grid-cols-[1.5fr_1fr_1fr_1fr]">
           <div>
-            <div className="flex items-center gap-2 mb-4">
-              <span className="text-2xl font-bold">
-              <span className="text-primary">Nex</span>
-              <span className="text-foreground">Sports</span>
-            </span>
-            </div>
-            <p className="text-muted-foreground text-sm text-pretty mb-4">
-              The ultimate sports booking platform for turf, pickleball, and more. Built by Team{" "}
-              <a
-                href="https://nexpictora.com?redirectFrom=NexSports"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="text-primary hover:underline cursor-pointer"
-              >
+            <Logo />
+            <p className="text-body-sm mt-4 max-w-xs text-muted-foreground">
+              Book turfs and courts online. Built by Team{" "}
+              <a href={`${site.publisher.url}?redirectFrom=NexSports`} target="_blank" rel="noopener noreferrer" className="link-underline">
                 NexPictora
               </a>
               .
             </p>
           </div>
 
-          {/* Product */}
-          <div>
-            <h3 className="font-semibold text-foreground mb-4">Product</h3>
-            <ul className="space-y-3">
-              <li>
-                <a
-                  href="#features"
-                  className="text-muted-foreground hover:text-primary transition-colors text-sm cursor-pointer"
-                >
-                  Features
-                </a>
-              </li>
-              <li>
-                <a
-                  href="#contact"
-                  className="text-muted-foreground hover:text-primary transition-colors text-sm cursor-pointer"
-                >
-                  Pricing
-                </a>
-              </li>
+          <nav aria-label="Product">
+            <h2 className="text-body-sm font-semibold">Product</h2>
+            <ul className="mt-4 space-y-3">
+              <li><a href={site.appUrl} className={linkClass}>Book a slot</a></li>
+              <li><Link href="/#features" className={linkClass}>Features</Link></li>
+              <li><Link href="/#faq" className={linkClass}>FAQ</Link></li>
             </ul>
-          </div>
+          </nav>
 
-          {/* Company */}
-          <div>
-            <h3 className="font-semibold text-foreground mb-4">Company</h3>
-            <ul className="space-y-3">
-              <li>
-                <a
-                  href="/about-us"
-                  className="text-muted-foreground hover:text-primary transition-colors text-sm cursor-pointer"
-                >
-                  About Us
-                </a>
-              </li>
-              <li>
-                <a
-                  href="#contact"
-                  className="text-muted-foreground hover:text-primary transition-colors text-sm cursor-pointer"
-                >
-                  Contact
-                </a>
-              </li>
+          <nav aria-label="Company">
+            <h2 className="text-body-sm font-semibold">Company</h2>
+            <ul className="mt-4 space-y-3">
+              <li><Link href="/about-us" className={linkClass}>About us</Link></li>
+              <li><Link href="/#contact" className={linkClass}>For venues and pricing</Link></li>
+              <li><a href={`mailto:${site.email}`} className={linkClass}>Contact</a></li>
             </ul>
-          </div>
+          </nav>
 
-          {/* Legal */}
-          <div>
-            <h3 className="font-semibold text-foreground mb-4">Legal</h3>
-            <ul className="space-y-3">
-              <li>
-                <Link
-                  href="/privacy"
-                  className="text-muted-foreground hover:text-primary transition-colors text-sm cursor-pointer"
-                >
-                  Privacy Policy
-                </Link>
-              </li>
-              <li>
-                <Link
-                  href="/terms"
-                  className="text-muted-foreground hover:text-primary transition-colors text-sm cursor-pointer"
-                >
-                  Terms of Service
-                </Link>
-              </li>
+          <nav aria-label="Legal">
+            <h2 className="text-body-sm font-semibold">Legal</h2>
+            <ul className="mt-4 space-y-3">
+              <li><Link href="/privacy" className={linkClass}>Privacy policy</Link></li>
+              <li><Link href="/terms" className={linkClass}>Terms of service</Link></li>
+              <li><CookieSettingsButton className={`${linkClass} text-left`} /></li>
             </ul>
-          </div>
+          </nav>
         </div>
 
-        <div className="pt-8 border-t border-border">
-          <div className="flex flex-col md:flex-row justify-between items-center gap-4">
-            <p className="text-sm text-muted-foreground">
-              © {currentYear} NexSports by Team{" "}
-              <a
-                href="https://nexpictora.com?redirectFrom=NexSports"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="text-primary hover:underline cursor-pointer"
-              >
-                NexPictora
-              </a>
-              . All rights reserved.
-            </p>
-            <p className="text-sm text-muted-foreground">Built with ⚡ for sports enthusiasts everywhere</p>
-          </div>
-        </div>
+        <p className="text-body-sm mt-12 border-t border-border pt-8 text-muted-foreground">
+          © {currentYear} NexSports by Team NexPictora. All rights reserved.
+        </p>
       </div>
     </footer>
   )

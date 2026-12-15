@@ -1,130 +1,105 @@
 "use client"
 
-import { useState, useEffect } from "react"
-import { Button } from "@/components/ui/button"
-import { Menu, X } from "lucide-react"
+import { useEffect, useState } from "react"
 import Link from "next/link"
-import { usePathname, useRouter } from "next/navigation"
+import { Menu, X } from "lucide-react"
+import { Button } from "@/components/ui/button"
+import { ThemeToggle } from "@/components/theme-toggle"
+import { site } from "@/lib/site"
+
+const links = [
+  { href: "/#features", label: "Features" },
+  { href: "/#how-it-works", label: "How it works" },
+  { href: "/#faq", label: "FAQ" },
+  { href: "/about-us", label: "About" },
+  { href: "/#contact", label: "For venues" },
+]
+
+export function Logo() {
+  return (
+    <span className="font-display text-[1.75rem] leading-none tracking-wide">
+      Nex<span className="rounded-sm bg-brand px-1 text-brand-ink">Sports</span>
+    </span>
+  )
+}
 
 export function Navigation() {
   const [isScrolled, setIsScrolled] = useState(false)
-  const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false)
+  const [open, setOpen] = useState(false)
 
   useEffect(() => {
-    const handleScroll = () => {
-      setIsScrolled(window.scrollY > 20)
-    }
-    window.addEventListener("scroll", handleScroll)
-    return () => window.removeEventListener("scroll", handleScroll)
+    const onScroll = () => setIsScrolled(window.scrollY > 12)
+    onScroll()
+    window.addEventListener("scroll", onScroll, { passive: true })
+    return () => window.removeEventListener("scroll", onScroll)
   }, [])
 
-  
-
-  const pathname = usePathname()
-  const router = useRouter()
-
-  const scrollToSection = (id: string) => {
-    if (pathname !== "/") {
-      router.push(`/#${id}`)
-      setIsMobileMenuOpen(false)
-      return
-    }
-
-    const element = document.getElementById(id)
-    if (element) {
-      element.scrollIntoView({ behavior: "smooth" })
-      setIsMobileMenuOpen(false)
-    }
-  }
+  useEffect(() => {
+    if (!open) return
+    const onKey = (e: KeyboardEvent) => e.key === "Escape" && setOpen(false)
+    window.addEventListener("keydown", onKey)
+    return () => window.removeEventListener("keydown", onKey)
+  }, [open])
 
   return (
-    <nav
-      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
-        isScrolled ? "bg-background/80 backdrop-blur-lg border-b border-border" : "bg-transparent"
+    <header
+      className={`fixed inset-x-0 top-0 z-50 text-stage-foreground transition-colors duration-300 ${
+        isScrolled || open ? "border-b border-stage-line bg-stage/95 backdrop-blur-lg" : "bg-stage"
       }`}
     >
-      <div className="container mx-auto px-4 py-4">
-        <div className="flex items-center justify-between">
-          <Link href="/" className="flex items-center gap-2">
-            <span className="text-2xl font-bold">
-              <span className="text-primary">Nex</span>
-              <span className="text-foreground">Sports</span>
-            </span>
-          </Link>
+      <nav aria-label="Main" className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-4 px-5">
+        <Link href="/" aria-label="NexSports home" className="rounded-sm">
+          <Logo />
+        </Link>
 
-          {/* Desktop Navigation */}
-          <div className="hidden md:flex items-center gap-8">
-            <Link href="/" className="text-foreground hover:text-primary transition-colors">
-              Home
-            </Link>
-            <button
-              onClick={() => scrollToSection("features")}
-              className="text-foreground hover:text-primary transition-colors"
-            >
-              Features
-            </button>
-            <Link href="/about-us" className="text-foreground hover:text-primary transition-colors">
-              About Us
-            </Link>
-            <button
-              onClick={() => scrollToSection("contact")}
-              className="text-foreground hover:text-primary transition-colors"
-            >
-              Contact
-            </button>
-          </div>
+        <ul className="hidden items-center gap-7 md:flex">
+          {links.map((l) => (
+            <li key={l.href}>
+              <Link href={l.href} className="text-body-sm font-medium text-stage-muted transition-colors hover:text-stage-foreground">
+                {l.label}
+              </Link>
+            </li>
+          ))}
+        </ul>
 
-          <div className="hidden md:block">
-            <Link href="https://app.nexsports.in">
-              <Button className="bg-primary text-primary-foreground hover:bg-primary/90">
-                Book Now
-              </Button>
-            </Link>
-          </div>
-
-          {/* Mobile Menu Button */}
-          <button className="md:hidden text-foreground" onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}>
-            {isMobileMenuOpen ? <X size={24} /> : <Menu size={24} />}
+        <div className="flex items-center gap-2">
+          <ThemeToggle className="border-stage-line hover:border-stage-foreground" />
+          <Button asChild className="hidden h-10 rounded-full bg-stage-foreground px-5 text-stage hover:bg-brand hover:text-brand-ink md:inline-flex">
+            <a href={site.appUrl}>Book a slot</a>
+          </Button>
+          <button
+            type="button"
+            className="inline-flex size-10 items-center justify-center rounded-full border border-stage-line md:hidden"
+            aria-expanded={open}
+            aria-controls="mobile-menu"
+            aria-label={open ? "Close menu" : "Open menu"}
+            onClick={() => setOpen((v) => !v)}
+          >
+            {open ? <X size={20} aria-hidden /> : <Menu size={20} aria-hidden />}
           </button>
         </div>
+      </nav>
 
-        {/* Mobile Menu */}
-        {isMobileMenuOpen && (
-          <div className="md:hidden mt-4 pb-4 flex flex-col gap-4 bg-background/80 backdrop-blur-lg rounded-2xl p-4 border border-border/50">
-            <Link
-              href="/"
-              onClick={() => setIsMobileMenuOpen(false)}
-              className="text-foreground hover:text-primary transition-colors text-left"
-            >
-              Home
-            </Link>
-            <Link
-              href="/about-us"
-              onClick={() => setIsMobileMenuOpen(false)}
-              className="text-foreground hover:text-primary transition-colors text-left"
-            >
-              About Us
-            </Link>
-            <button
-              onClick={() => scrollToSection("features")}
-              className="text-foreground hover:text-primary transition-colors text-left"
-            >
-              Features
-            </button>
-            <button
-              onClick={() => scrollToSection("contact")}
-              className="text-foreground hover:text-primary transition-colors text-left"
-            >
-              Contact
-            </button>
-            <Link href="https://app.nexsports.in" onClick={() => setIsMobileMenuOpen(false)}>
-              <Button className="bg-primary text-primary-foreground hover:bg-primary/90 w-full">
-                Book Now
-              </Button>
-            </Link>
-          </div>
-        )}
-      </div>
-    </nav>
+      {open && (
+        <div id="mobile-menu" className="border-t border-stage-line bg-stage px-5 pb-6 pt-2 md:hidden">
+          <ul className="flex flex-col">
+            {links.map((l) => (
+              <li key={l.href}>
+                <Link
+                  href={l.href}
+                  onClick={() => setOpen(false)}
+                  className="text-body-lg block border-b border-stage-line py-3 font-medium"
+                >
+                  {l.label}
+                </Link>
+              </li>
+            ))}
+          </ul>
+          <Button asChild className="mt-5 h-12 w-full rounded-full bg-stage-foreground text-stage hover:bg-brand hover:text-brand-ink">
+            <a href={site.appUrl}>Book a slot</a>
+          </Button>
+        </div>
+      )}
+    </header>
   )
 }
